@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Mystery | Simran ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #09051b, #281039, #100a25);
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(white 1px, transparent 1px),
+        radial-gradient(#ff9ee8 1px, transparent 1px);
+    background-size: 65px 65px, 95px 95px;
+    background-position: 0 0, 30px 40px;
+    animation: stars 15s linear infinite;
+}
+
+@keyframes stars {
+    to { transform: translateY(-65px); }
+}
+
+.container {
+    width: 92%;
+    max-width: 680px;
+    margin: auto;
+    padding: 45px 10px;
+    position: relative;
+    z-index: 2;
+}
+
+h1 {
+    font-size: clamp(3rem, 12vw, 6rem);
+    letter-spacing: 8px;
+    color: #ffb4e7;
+    text-shadow: 0 0 15px #ff20b8, 0 0 40px #ff20b8;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    to {
+        transform: scale(1.04);
+        text-shadow: 0 0 30px #ff20b8, 0 0 65px #ff20b8;
+    }
+}
+
+.subtitle {
+    color: #ffd1f0;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+.moon {
+    width: 145px;
+    height: 145px;
+    margin: 28px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+        #fff9e8, #ffd6f0 40%, #c78cdb);
+    box-shadow: 0 0 40px #ffb9f2, 0 0 90px #bd71e7;
+    animation: moonGlow 3s infinite alternate;
+}
+
+@keyframes moonGlow {
+    to {
+        box-shadow: 0 0 70px #ffb9f2, 0 0 120px #bd71e7;
+    }
+}
+
+button {
+    padding: 14px 25px;
+    margin: 10px;
+    border: 1px solid #ff8cda;
+    border-radius: 40px;
+    color: white;
+    background: linear-gradient(120deg, #ff32ae, #9c267f);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #ff32ae;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #ff32ae;
+}
+
+.secondary {
+    background: transparent;
+}
+
+.hidden {
+    display: none;
+}
+
+section {
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-card {
+    padding: 25px 15px;
+    margin-top: 25px;
+    border: 1px solid #ff72d0;
+    border-radius: 22px;
+    background: rgba(20, 5, 35, .8);
+    box-shadow: 0 0 25px #a42a85;
+}
+
+.question-text {
+    font-size: 23px;
+    line-height: 1.7;
+}
+
+.progress {
+    color: #ffb4e7;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.message {
+    text-align: left;
+    white-space: pre-wrap;
+    line-height: 1.9;
+    font-size: 17px;
+    padding: 23px;
+    border: 1px solid #ff72d0;
+    border-radius: 20px;
+    background: rgba(20, 5, 35, .8);
+    box-shadow: 0 0 25px #a42a85;
+    margin-top: 20px;
+}
+
+.floating {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp 8s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.final-title {
+    color: #ffb4e7;
+    font-size: 30px;
+}
+
+@media(max-width: 480px) {
+    .question-text { font-size: 20px; }
+    .message { font-size: 16px; padding: 18px; }
+    .moon { width: 125px; height: 125px; }
+    button { padding: 13px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<!-- WELCOME -->
+
+<section id="welcome">
+
+    <p class="subtitle">✨ A Little Mystery... ✨</p>
+
+    <h1>SIMRAN</h1>
+
+    <div class="moon"></div>
+
+    <p class="subtitle">
+        Some stories begin with a simple hello... ♡
+    </p>
+
+    <button onclick="startQuestions()">
+        Enter the mystery 💗
+    </button>
+
+    <button class="secondary" onclick="showSection('later')">
+        Maybe later...
+    </button>
+
+</section>
+
+<!-- MAYBE LATER -->
+
+<section id="later" class="hidden">
+
+    <div class="moon"></div>
+
+    <h2>That's okay 🌸</h2>
+
+    <p class="subtitle">
+        Some mysteries can wait.
+    </p>
+
+    <button onclick="showSection('welcome')">
+        Go back ♡
+    </button>
+
+</section>
+
+<!-- QUESTIONS -->
+
+<section id="game" class="hidden">
+
+    <p class="subtitle">
+        A little journey for you 🌸
+    </p>
+
+    <div class="progress" id="progress"></div>
+
+    <div class="question-card">
+
+        <h2 id="questionTitle"></h2>
+
+        <p class="question-text" id="questionText"></p>
+
+        <div id="answers"></div>
+
+    </div>
+
+    <p class="subtitle">
+        Just follow your heart ♡
+    </p>
+
+</section>
+
+<!-- FIRST CONFESSION -->
+
+<section id="secret" class="hidden">
+
+    <div class="moon"></div>
+
+    <h2>A little confession... 💌</h2>
+
+    <div class="message" id="typing"></div>
+
+    <button id="continueButton"
+            onclick="showEnding()"
+            disabled>
+        Continue 💗
+    </button>
+
+</section>
+
+<!-- FINAL MESSAGE -->
+
+<section id="ending" class="hidden">
+
+    <div class="moon"></div>
+
+    <h1 class="final-title">SIMRAN ❤️</h1>
+
+    <h2>One last thing...</h2>
+
+    <div class="message">
+
+Simran, please never feel pressured by love.
+
+I believe love should come with freedom,
+not restrictions.
+
+I'm no one to put boundaries on your feelings
+or tell you what you should feel.
+
+If you don't feel the same way,
+please tell me honestly.
+I'll respect your answer
+and won't think any less of you.
+
+But whenever I look into your eyes,
+a little part of me feels hopeful.
+Maybe that's just my heart imagining
+something beautiful.
+
+And if we are never meant to be together,
+that's okay too.
+I'd still be happy to have you as a friend.
+
+Your happiness matters,
+regardless of your answer. 🌙
+
+    </div>
+
+    <h2 style="color:#ffb4e7;">
+        Love comes with freedom. ❤️
+    </h2>
+
+    <p class="subtitle">
+        — Someone who finds it difficult
+        to speak when he sees you.
+    </p>
+
+    <button onclick="restart()">
+        Read again ✨
+    </button>
+
+</section>
+
+</div>
+
+<script>
+
+// ALL 10 QUESTIONS
+
+const questions = [
+
+{
+    title: "Question 01 🌸",
+    text: "Do you believe in little magical moments?",
+    answers: ["Of course! ✨", "Sometimes 🙈"]
+},
+
+{
+    title: "Question 02 🌙",
+    text: "Which one feels more beautiful?",
+    answers: ["Moonlight 🌙", "Sunshine ☀️"]
+},
+
+{
+    title: "Question 03 💗",
+    text: "Do small surprises make you smile?",
+    answers: ["Definitely! 💕", "It depends 😄"]
+},
+
+{
+    title: "Question 04 ✨",
+    text: "Are you someone who notices little details?",
+    answers: ["Yes, always 🌷", "Not really 🙈"]
+},
+
+{
+    title: "Question 05 🦋",
+    text: "Do you believe some people are difficult to forget?",
+    answers: ["Absolutely ❤️", "Maybe..."]
+},
+
+{
+    title: "Question 06 💌",
+    text: "What's sweeter?",
+    answers: ["A handwritten note 💌", "A surprise message 💗"]
+},
+
+{
+    title: "Question 07 🌹",
+    text: "Do you like unexpected compliments?",
+    answers: ["They make my day! 🥰", "I get shy 🙈"]
+},
+
+{
+    title: "Question 08 ❤️",
+    text: "Can someone make you smile without even trying?",
+    answers: ["Yes, definitely! 😊", "That's possible 💕"]
+},
+
+{
+    title: "Question 09 🦋",
+    text: "Have you ever wondered why someone gets nervous around you?",
+    answers: ["Now I'm curious! 👀", "Maybe I have 🙈"]
+},
+
+{
+    title: "Question 10 🔐",
+    text: "Are you ready to discover the secret behind this website?",
+    answers: ["Reveal the secret! 💗", "I'm ready! ✨"]
+}
+
+];
+
+let currentQuestion = 0;
+let typingTimer = null;
+
+// SHOW SECTION
+
+function showSection(id) {
+
+    document.querySelectorAll("section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(id).classList.remove("hidden");
+
+}
+
+// START QUESTIONS
+
+function startQuestions() {
+
+    currentQuestion = 0;
+
+    showSection("game");
+
+    displayQuestion();
+
+}
+
+// DISPLAY QUESTION
+
+function displayQuestion() {
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("progress").textContent =
+        "QUESTION " + (currentQuestion + 1) + " / 10";
+
+    document.getElementById("questionTitle").textContent =
+        q.title;
+
+    document.getElementById("questionText").textContent =
+        q.text;
+
+    const answers = document.getElementById("answers");
+
+    answers.innerHTML = "";
+
+    q.answers.forEach(answer => {
+
+        const button = document.createElement("button");
+
+        button.textContent = answer;
+
+        button.onclick = nextQuestion;
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+// NEXT QUESTION
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        displayQuestion();
+
+    } else {
+
+        showSecret();
+
+    }
+
+}
+
+// CONFESSION TYPING EFFECT
+
+function showSecret() {
+
+    showSection("secret");
+
+    startTyping();
+
+}
+
+function startTyping() {
+
+    if (typingTimer) {
+        clearTimeout(typingTimer);
+    }
+
+    const message = `Hello, Miss Simran. ❤️
+
+I know this might sound a little awkward,
+but I finally have a little courage to tell you something.
+
+I'm usually confident when talking to anyone,
+but somehow, whenever I see you,
+I become completely speechless.
+
+I guess some people just make us nervous
+in the sweetest way. 🌸`;
+
+    const element = document.getElementById("typing");
+
+    const continueButton =
+        document.getElementById("continueButton");
+
+    element.textContent = "";
+
+    continueButton.disabled = true;
+
+    let i = 0;
+
+    function type() {
+
+        if (i < message.length) {
+
+            element.textContent += message.charAt(i);
+
+            i++;
+
+            typingTimer = setTimeout(type, 40);
+
+        } else {
+
+            continueButton.disabled = false;
+
+        }
+
+    }
+
+    type();
+
+}
+
+// FINAL CONFESSION
+
+function showEnding() {
+
+    if (typingTimer) {
+        clearTimeout(typingTimer);
+    }
+
+    showSection("ending");
+
+}
+
+// RESTART
+
+function restart() {
+
+    if (typingTimer) {
+        clearTimeout(typingTimer);
+    }
+
+    showSection("welcome");
+
+}
+
+// FLOATING EFFECTS
+
+function createFloating() {
+
+    const item = document.createElement("div");
+
+    item.className = "floating";
+
+    const symbols = ["💗", "✨", "🌸", "♡"];
+
+    item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+
+    item.style.fontSize =
+        (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 8000);
+
+}
+
+setInterval(createFloating, 700);
+
+</script>
+
+</body>
+</html>
